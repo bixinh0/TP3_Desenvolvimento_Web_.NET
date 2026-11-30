@@ -1,0 +1,50 @@
+﻿@page "{name}"
+@model CityDetailsModel
+@{
+    ViewData["Title"] = Model.City.Name;
+}
+
+@* Exercício 9: mensagem de sucesso (cadastro e edição) *@
+@if (!string.IsNullOrEmpty(Model.Mensagem))
+{
+    <div class="alert alert-success">@Model.Mensagem</div>
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="/Index">Cidades</a></li>
+        <li class="breadcrumb-item active">@Model.City.Name</li>
+    </ol>
+</nav>
+
+<h1 class="mb-1">@Model.City.Name</h1>
+<p class="text-muted mb-3">
+    @Model.City.Country.CountryName (@Model.City.Country.CountryCode) ·
+    @Model.City.Properties.Count propriedade(s)
+</p>
+
+@* Exercício 9: botão que abre o cadastro com esta cidade já selecionada *@
+<a asp-page="/CreateProperty" asp-route-cityId="@Model.City.Id" class="btn btn-primary mb-3">Nova propriedade em @Model.City.Name</a>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Propriedade</th>
+            <th class="text-end">Preço por noite</th>
+            <th class="text-end">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var property in Model.City.Properties)
+        {
+            <tr>
+                <td>@property.Name</td>
+                <td class="text-end">@property.PricePerNight.ToString("C")</td>
+                @* Exercício 10: botão de edição *@
+                <td class="text-end">
+                    <a asp-page="/EditProperty" asp-route-id="@property.Id" class="btn btn-sm btn-outline-primary">Editar</a> <a asp-page="/DeleteProperty" asp-route-id="@property.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

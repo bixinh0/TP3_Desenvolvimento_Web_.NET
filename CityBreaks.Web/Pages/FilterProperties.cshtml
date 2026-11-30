@@ -1,0 +1,73 @@
+﻿@page
+@model FilterPropertiesModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Buscar propriedades";
+}
+
+<h1 class="mb-4">Buscar propriedades</h1>
+
+<form method="get" class="card card-body mb-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3 align-items-end">
+        <div class="col-md-2">
+            <label for="MinPrice" class="form-label">Preço mínimo</label>
+            <input id="MinPrice" name="MinPrice" type="number" min="0" step="0.01" class="form-control"
+                   value="@Model.MinPrice?.ToString(CultureInfo.InvariantCulture)" />
+        </div>
+        <div class="col-md-2">
+            <label for="MaxPrice" class="form-label">Preço máximo</label>
+            <input id="MaxPrice" name="MaxPrice" type="number" min="0" step="0.01" class="form-control"
+                   value="@Model.MaxPrice?.ToString(CultureInfo.InvariantCulture)" />
+        </div>
+        <div class="col-md-3">
+            <label for="CityName" class="form-label">Cidade</label>
+            <select id="CityName" name="CityName" class="form-select">
+                <option value="">Todas as cidades</option>
+                @foreach (var nome in Model.CityNames)
+                {
+                    <option value="@nome" selected="@(nome == Model.CityName)">@nome</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="PropertyName" class="form-label">Nome contém</label>
+            <input id="PropertyName" name="PropertyName" class="form-control" value="@Model.PropertyName" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a asp-page="/FilterProperties" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </div>
+</form>
+
+<p>
+    <strong>Filtros aplicados:</strong>
+    @if (Model.FiltrosAplicados.Count == 0)
+    {
+        <span class="text-muted">nenhum (mostrando todas as propriedades ativas)</span>
+    }
+    @foreach (var filtro in Model.FiltrosAplicados)
+    {
+        <span class="badge rounded-pill text-bg-primary">@filtro</span>
+    }
+</p>
+
+<p class="text-muted">@Model.Results.Count resultado(s)</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Propriedade</th><th>Cidade</th><th>País</th><th class="text-end">Preço por noite</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var property in Model.Results)
+        {
+            <tr>
+                <td>@property.Name</td>
+                <td>@property.City.Name</td>
+                <td>@property.City.Country.CountryName</td>
+                <td class="text-end">@property.PricePerNight.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

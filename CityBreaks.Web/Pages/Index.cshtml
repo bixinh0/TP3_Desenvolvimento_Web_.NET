@@ -1,0 +1,39 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cidades";
+}
+
+<h1 class="mb-1">Cidades</h1>
+<p class="text-muted mb-4">@Model.Cities.Count cidades cadastradas, com as propriedades turísticas de cada uma.</p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    @foreach (var city in Model.Cities)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">@city.Name</span>
+                    <span class="badge text-bg-secondary">@city.Country.CountryCode</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @if (city.Properties.Count == 0)
+                    {
+                        <li class="list-group-item text-muted">Nenhuma propriedade ativa.</li>
+                    }
+                    @foreach (var property in city.Properties)
+                    {
+                        <li class="list-group-item d-flex justify-content-between gap-2">
+                            <span>@property.Name</span>
+                            <span class="text-nowrap">@property.PricePerNight.ToString("C")</span>
+                        </li>
+                    }
+                </ul>
+                <div class="card-footer">
+                    <small class="text-muted">@city.Country.CountryName · @city.Properties.Count propriedade(s)</small>
+                    <a asp-page="/CityDetails" asp-route-name="@city.Name" class="btn btn-sm btn-outline-primary float-end">Detalhes</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

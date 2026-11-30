@@ -1,0 +1,23 @@
+﻿@page "{id:int}"
+@model DeletePropertyModel
+@{
+    ViewData["Title"] = "Excluir propriedade";
+}
+
+<h1 class="mb-4">Excluir propriedade</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Propriedade</dt>
+    <dd class="col-sm-9">@Model.Property.Name</dd>
+    <dt class="col-sm-3">Cidade</dt>
+    <dd class="col-sm-9">@Model.Property.City.Name (@Model.Property.City.Country.CountryCode)</dd>
+    <dt class="col-sm-3">Preço por noite</dt>
+    <dd class="col-sm-9">@Model.Property.PricePerNight.ToString("C")</dd>
+</dl>
+
+<p class="text-muted">Exclusão lógica: o registro continua no banco, com a data preenchida em <code>DeletedAt</code>.</p>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+    <a asp-page="/CityDetails" asp-route-name="@Model.Property.City.Name" class="btn btn-outline-secondary">Cancelar</a>
+</form>
